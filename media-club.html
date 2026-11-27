@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru" data-lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Медиаклуб: учёба, внеучёбка и школьный движ — кейс Артемия Аладышева</title>
+<meta name="description" content="Кейс: медиаклуб частной школы — сообщество старшеклассников и выпускников: общность, совместная учёба, проекты, мероприятия и первая настоящая работа.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wall:#E2E8E0;
+    --sheet:#FFFFFF;
+    --ink:#1F2A37;
+    --ink-2:#526070;
+    --line:#DCE1DA;
+    --marker-red:#C8323C;
+    --marker-blue:#2552A3;
+    --tape:rgba(236,205,96,.72);
+    --note-yellow:#FFF1B3;
+    --note-blue:#DCE8FA;
+    --note-pink:#FBE1E4;
+    --note-green:#DDEFD9;
+    --hand:"Caveat", "Segoe Print", "Comic Sans MS", cursive;
+    --body:"Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html[data-lang="ru"] .en, html[data-lang="en"] .ru{display:none !important}
+  body{margin:0;background:var(--wall);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--marker-blue);text-underline-offset:.18em}
+  a:focus-visible, button:focus-visible{outline:3px solid var(--marker-blue);outline-offset:3px;border-radius:4px}
+
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;max-width:62rem;margin:0 auto;padding:1rem 1.25rem}
+  .topbar a{color:var(--ink-2);text-decoration:none;font-size:.95rem}
+  .topbar a:hover{color:var(--ink)}
+  .lang{display:inline-flex;background:var(--sheet);border-radius:999px;padding:3px}
+  .lang button{font:inherit;font-size:.875rem;font-weight:600;border:0;background:none;color:var(--ink-2);padding:.25rem .8rem;border-radius:999px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+  .sheet{max-width:62rem;margin:0 auto 3rem;background:var(--sheet);padding:3rem 3.5rem 2.5rem;box-shadow:0 1px 1px rgba(31,42,55,.06),0 12px 28px -12px rgba(31,42,55,.25)}
+  .text{max-width:40rem}
+
+  /* Hero: the wall newspaper */
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) 17rem;gap:2.5rem;align-items:start;margin-bottom:2.5rem}
+  .masthead{margin:0;font-family:var(--hand);font-weight:700;font-size:clamp(3.6rem,9vw,6.2rem);line-height:.9;color:var(--ink)}
+  .masthead-line{display:block;width:min(22rem,80%);height:18px;margin:.35rem 0 .9rem}
+  .masthead-sub{display:block;font-family:var(--hand);font-weight:500;font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.15;color:var(--marker-blue);margin:0 0 1.25rem}
+  .lede{font-size:1.15rem;line-height:1.55;color:var(--ink-2);margin:0;max-width:36rem}
+  .notes{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem .9rem;padding-top:.75rem}
+  .note{position:relative;padding:1.1rem .8rem .8rem;font-family:var(--hand);line-height:1.05;box-shadow:0 2px 4px rgba(31,42,55,.08)}
+  .note::before{content:"";position:absolute;top:-.55rem;left:50%;width:3.2rem;height:1.05rem;margin-left:-1.6rem;background:var(--tape);transform:rotate(-3deg)}
+  .note b{display:block;font-weight:700;font-size:2.4rem;color:var(--ink)}
+  .note span.s{display:block;font-size:1.3rem;font-weight:500;color:var(--ink)}
+  .note:nth-child(1){background:var(--note-yellow);transform:rotate(-2.5deg)}
+  .note:nth-child(2){background:var(--note-blue);transform:rotate(2deg);margin-top:.8rem}
+  .note:nth-child(3){background:var(--note-green);transform:rotate(1.5deg)}
+  .note:nth-child(4){background:var(--note-pink);transform:rotate(-1.8deg);margin-top:.6rem}
+  .note:nth-child(4) b{color:var(--marker-red)}
+
+  dl.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1.1rem 2rem;margin:0 0 3rem;padding:1.4rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  dl.meta dt{font-size:.85rem;color:var(--ink-2);margin:0 0 .15rem}
+  dl.meta dd{margin:0;font-weight:500;line-height:1.4}
+
+  section{margin:0 0 3.25rem}
+  h2{font-size:clamp(1.35rem,2.4vw,1.7rem);font-weight:600;line-height:1.25;margin:0 0 .9rem;letter-spacing:-.01em}
+  p{margin:0 0 1rem}
+  ul.plain{margin:.75rem 0 0;padding-left:1.2rem}
+  ul.plain li{margin:.45rem 0}
+
+  .decisions{list-style:none;margin:1.25rem 0 0;padding:0}
+  .decisions li{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:1.5rem;padding:1.1rem 0;border-top:1px solid var(--line)}
+  .decisions li:last-child{border-bottom:1px solid var(--line)}
+  .decisions h3{margin:0;font-size:1.08rem;font-weight:600;line-height:1.35}
+  .decisions p{margin:0}
+  .decisions li.key h3{color:var(--marker-red)}
+
+  .results{display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:.9rem 2rem;list-style:none;margin:1rem 0 0;padding:0}
+  .results li{padding-left:1.4rem;position:relative}
+  .results li::before{content:"";position:absolute;left:0;top:.55rem;width:.7rem;height:.7rem;border:2px solid var(--marker-red);border-radius:50% 45% 50% 40%}
+
+  footer{border-top:1px solid var(--line);padding-top:1.5rem;color:var(--ink-2);font-size:.95rem}
+  footer p{margin:.25rem 0}
+
+  @media (max-width:820px){
+    .sheet{padding:2rem 1.25rem 2rem;margin-bottom:0}
+    .hero{grid-template-columns:1fr;gap:1.75rem}
+    .notes{grid-template-columns:1fr 1fr;max-width:22rem}
+    .decisions li{grid-template-columns:1fr;gap:.35rem}
+  }
+  @media (max-width:420px){
+    body{font-size:1rem}
+    .note b{font-size:2rem}
+    .note span.s{font-size:1.15rem}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Навигация">
+  <a href="./"><span class="ru">← Портфолио</span><span class="en">← Portfolio</span></a>
+  <div class="lang" role="group" aria-label="Язык / Language">
+    <button type="button" data-set-lang="ru" aria-pressed="true">RU</button>
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+  </div>
+</nav>
+
+<main class="sheet">
+
+  <header class="hero">
+    <div>
+      <h1 class="masthead">
+        <span class="ru">Медиаклуб</span><span class="en">Media club</span>
+      </h1>
+      <svg class="masthead-line" viewBox="0 0 360 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11 C 60 4, 110 15, 170 9 S 290 4, 356 10" fill="none" stroke="#C8323C" stroke-width="4" stroke-linecap="round"/></svg>
+      <p class="masthead-sub">
+        <span class="ru">учёба, внеучёбка и весь школьный движ — силами самих учеников</span>
+        <span class="en">learning, extracurriculars and school life — driven by the students themselves</span>
+      </p>
+      <p class="lede">
+        <span class="ru">Сообщество старшеклассников и выпускников частной школы. В первую очередь это общность: здесь вместе учатся, придумывают проекты и мероприятия, ведут каналы школы и не теряют друг друга после выпуска. Попутно клуб закладывает основы профориентации: кто хочет, пробует настоящую работу.</span>
+        <span class="en">A community of high-school students and alumni at a private school. First and foremost it's about belonging: members learn together, come up with projects and events, run the school's channels and stay in touch after graduation. Along the way the club lays the groundwork for career choices: those who want to can try real work.</span>
+      </p>
+    </div>
+    <div class="notes" aria-label="Коротко">
+      <p class="note"><b>≈50</b><span class="s"><span class="ru">человек в сообществе</span><span class="en">people in the community</span></span></p>
+      <p class="note"><b>≈75</b><span class="s"><span class="ru">рекорд</span><span class="en">at its peak</span></span></p>
+      <p class="note"><b>2023</b><span class="s"><span class="ru">год запуска</span><span class="en">launched</span></span></p>
+      <p class="note"><b>0 ₽</b><span class="s"><span class="ru">за вход в клуб</span><span class="en">to join</span></span></p>
+    </div>
+  </header>
+
+  <dl class="meta">
+    <div><dt><span class="ru">Роль</span><span class="en">Role</span></dt>
+      <dd><span class="ru">Соавтор концепции, веду клуб</span><span class="en">Co-created the concept, run the club</span></dd></div>
+    <div><dt><span class="ru">Где</span><span class="en">Where</span></dt>
+      <dd><span class="ru">Частная школа «Прометей», Подмосковье</span><span class="en">Prometey private school, Moscow region</span></dd></div>
+    <div><dt><span class="ru">Участники</span><span class="en">Members</span></dt>
+      <dd><span class="ru">Старшеклассники и выпускники</span><span class="en">High-school students and alumni</span></dd></div>
+    <div><dt><span class="ru">Каналы</span><span class="en">Channels</span></dt>
+      <dd><span class="ru">Telegram, YouTube, ВКонтакте, сайт школы</span><span class="en">Telegram, YouTube, VK, the school website</span></dd></div>
+    <div><dt><span class="ru">Статус</span><span class="en">Status</span></dt>
+      <dd><span class="ru">Работает с 2023 года</span><span class="en">Live since 2023</span></dd></div>
+  </dl>
+
+  <section class="text">
+    <h2><span class="ru">Задача</span><span class="en">The goal</span></h2>
+    <p class="ru">Первая версия концепции была про медиа: ученикам — практический опыт в съёмке, монтаже, текстах и основах маркетинга, школе — собственный голос в соцсетях. Клуб быстро вырос шире. Сейчас это прежде всего общность: общая учёба, внеучебная жизнь и весь школьный движ. А заодно основы профориентации: ученики пробуют настоящую работу ещё в школе.</p>
+    <p class="en">The first version of the concept was about media: hands-on experience in filming, editing, writing and marketing basics for students, and a voice on social networks for the school. The club soon grew wider. Today it is first of all a community: learning together, extracurricular life and the whole buzz of school life. It also lays the groundwork for career choices, as students try real work while still at school.</p>
+  </section>
+
+  <section class="text">
+    <h2><span class="ru">Как устроен клуб</span><span class="en">How the club works</span></h2>
+    <p class="ru">Клуб мы придумали вдвоём с коллегой. Многое в концепции продвигал я, я же оформил её в документ и веду клуб почти с самого начала. Документ был стартом: часть идей потом отпала, часть появилась уже в работе.</p>
+    <p class="en">A colleague and I came up with the club together. I drove much of the concept, wrote it up as a document and have run the club almost from the start. The document was a starting point: some ideas were dropped later, others appeared along the way.</p>
+    <ul class="plain">
+      <li><span class="ru">В основе — общность: клуб объединяет учеников разных классов и выпускников, у него свои традиции.</span><span class="en">At its core is belonging: the club brings together students from different grades and alumni, and has its own traditions.</span></li>
+      <li><span class="ru">Совместная учёба и внеучебные проекты: мероприятия, ярмарки, выезды.</span><span class="en">Learning together and extracurricular projects: events, fairs, trips.</span></li>
+      <li><span class="ru">Медиа: интервью, репортажи, видеоблоги, обучающие материалы и контент для каналов школы.</span><span class="en">Media: interviews, reports, video blogs, educational materials and content for the school's channels.</span></li>
+      <li><span class="ru">Мастер-классы и встречи с приглашёнными специалистами — от рисования до управления дронами; приходил и эксперт-эколог. Художника из другого города, например, позвал я.</span><span class="en">Workshops and talks by invited specialists, from drawing to drone piloting, with an environmental expert among them. I brought in an artist from another city, for example.</span></li>
+      <li><span class="ru">Подклубы: кино и настольные игры. В разное время у клуба были и свои игровые серверы, например в Minecraft.</span><span class="en">Sub-clubs for film and board games. At times the club also ran its own game servers, Minecraft among them.</span></li>
+      <li><span class="ru">Выезды на городские события, полевые репортажи и интервью.</span><span class="en">Trips to local events, field reports and interviews.</span></li>
+      <li><span class="ru">Каналы: сообщество в Telegram, YouTube, ВКонтакте и страница на сайте школы.</span><span class="en">Channels: a Telegram community, YouTube, VK and a page on the school website.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="text">
+      <h2><span class="ru">Решения, которые определили клуб</span><span class="en">Decisions that shaped the club</span></h2>
+    </div>
+    <ul class="decisions">
+      <li class="key">
+        <h3><span class="ru">Выпускники остаются</span><span class="en">Alumni stay</span></h3>
+        <p><span class="ru">Окончив школу, многие не уходят из сообщества и поддерживают связь поколений. Новички видят рядом тех, кто уже прошёл этот путь.</span><span class="en">Many members stay in the community after graduating and keep the generations connected. Newcomers have people around who have already walked this path.</span></p>
+      </li>
+      <li>
+        <h3><span class="ru">Выход из чата — тоже событие</span><span class="en">Leaving the chat is an event too</span></h3>
+        <p><span class="ru">Ученики иногда демонстративно обижаются, выходят из сообщества и торжественно возвращаются. В клубе это давно стало своеобразным ивентом.</span><span class="en">Every so often a student makes a show of taking offence, leaves the community and then returns in triumph. In the club this has long since become an event of its own.</span></p>
+      </li>
+      <li>
+        <h3><span class="ru">Отказались от членских взносов</span><span class="en">Dropped membership fees</span></h3>
+        <p><span class="ru">По концепции клуб должен был жить на взносы. На практике они больше мешали участию, чем приносили, и мы их отменили: прийти может любой, кому интересно.</span><span class="en">The original plan had the club funded by membership fees. In practice they got in the way of participation more than they helped, so we removed them: anyone who's interested can join.</span></p>
+      </li>
+      <li>
+        <h3><span class="ru">Ярмарки как общий праздник</span><span class="en">Fairs as a shared celebration</span></h3>
+        <p><span class="ru">Минимум раз в год, а обычно чаще, ученики продают то, что сделали сами: крафтовую еду, украшения и многое другое. Часть выручки уходит в благотворительный фонд, часть остаётся авторам.</span><span class="en">At least once a year, usually more often, students sell what they've made themselves: craft food, jewellery and much more. Part of the proceeds goes to a charity, part stays with the makers.</span></p>
+      </li>
+      <li>
+        <h3><span class="ru">Настоящая работа для тех, кто хочет</span><span class="en">Real work for those who want it</span></h3>
+        <p><span class="ru">Кто хочет, может взять постоянную работу в клубе или разовую сложную задачу — съёмку, монтаж, PR-контент, IT-поддержку — и получить за неё деньги. Для многих это первый профессиональный опыт.</span><span class="en">Anyone who wants to can take on ongoing work in the club or a one-off complex job — filming, editing, PR content, IT support — and get paid for it. For many, it's their first professional experience.</span></p>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="text">
+      <h2><span class="ru">Что получилось</span><span class="en">What came of it</span></h2>
+    </div>
+    <ul class="results">
+      <li><span class="ru">Сообщество в Telegram держится около 50 человек, рекорд — около 75.</span><span class="en">The Telegram community holds at around 50 people, with a peak of about 75.</span></li>
+      <li><span class="ru">В клубе старшеклассники и выпускники, которые остались после школы.</span><span class="en">Members are high-school students plus alumni who stayed on.</span></li>
+      <li><span class="ru">Клуб делает контент для каналов школы.</span><span class="en">The club produces content for the school's channels.</span></li>
+      <li><span class="ru">Кто хочет, пробует настоящую работу: задачи клуба, ярмарки. Одного из участников ещё во время учёбы взяло маркетинговое агентство.</span><span class="en">Those who want to try real work: club jobs, fairs. One member was hired by a marketing agency while still at school.</span></li>
+      <li><span class="ru">Многие участники уже где-то работают. Это их собственная заслуга, но привычку к настоящей работе клуб даёт.</span><span class="en">Many members already hold jobs of their own. That's their own achievement, but the club builds the habit of real work.</span></li>
+    </ul>
+  </section>
+
+  <section class="text">
+    <h2><span class="ru">Как я понимаю, что клуб жив</span><span class="en">How I know the club is alive</span></h2>
+    <p class="ru">В концепции были заложены метрики: вовлечённость, объём и качество контента, NPS. В этом кейсе я опираюсь на сигналы, которые видно без дашборда:</p>
+    <p class="en">The concept set out metrics: engagement, volume and quality of content, NPS. In this case I rely on signals you can see without a dashboard:</p>
+    <ul class="plain">
+      <li><span class="ru">размер сообщества и то, насколько он стабилен;</span><span class="en">how big the community is and how stable;</span></li>
+      <li><span class="ru">остаются ли выпускники;</span><span class="en">whether alumni stay;</span></li>
+      <li><span class="ru">сколько учеников берутся за платные задачи;</span><span class="en">how many students take on paid jobs;</span></li>
+      <li><span class="ru">возвращаются ли те, кто вышел.</span><span class="en">whether those who leave come back.</span></li>
+    </ul>
+  </section>
+
+  <section class="text">
+    <h2><span class="ru">Выводы</span><span class="en">Takeaways</span></h2>
+    <ul class="plain">
+      <li><span class="ru">Клуб держится на общности, а не на выгоде. Плата за вход мешала, а оплачиваемая работа — лишь дополнительная возможность для тех, кто хочет.</span><span class="en">A club runs on belonging, not on gain. An entry fee got in the way, and paid work is only an extra option for those who want it.</span></li>
+      <li><span class="ru">Документ — это старт, а не продукт. Клуб, который работает сейчас, сильно отличается от первой версии концепции.</span><span class="en">A document is a start, not a product. The club running today is very different from the first version of the concept.</span></li>
+      <li><span class="ru">Сообществу нужна преемственность: выпускники, которые остаются, держат культуру клуба.</span><span class="en">A community needs continuity: alumni who stay keep the club's culture alive.</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <p><span class="ru">Артемий Аладышев, продакт-менеджер в EdTech и AI</span><span class="en">Artemy Aladyshev, product manager in EdTech and AI</span></p>
+    <p><a href="mailto:artemy96@list.ru">artemy96@list.ru</a>, <a href="https://www.linkedin.com/in/kosinrin/">LinkedIn</a></p>
+    <p><span class="ru">Другие кейсы:</span><span class="en">More cases:</span> <a href="biopassport.html"><span class="ru">Биопаспорт</span><span class="en">Biopassport</span></a>, <a href="gamification.html"><span class="ru">Мотивация в языковом приложении</span><span class="en">Motivation design for a language app</span></a></p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var TITLES={ru:'Медиаклуб: учёба, внеучёбка и школьный движ — кейс Артемия Аладышева', en:'Media club: learning, extracurriculars and school life — a case by Artemy Aladyshev'};
+  function setLang(l){
+    var h=document.documentElement; h.setAttribute('data-lang',l); h.setAttribute('lang',l);
+    document.title=TITLES[l];
+    Array.prototype.forEach.call(document.querySelectorAll('[data-set-lang]'),function(b){b.setAttribute('aria-pressed', b.dataset.setLang===l?'true':'false');});
+    try{localStorage.setItem('case-lang',l);}catch(e){}
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-set-lang]'),function(b){b.addEventListener('click',function(){setLang(b.dataset.setLang);});});
+  var initial='ru';
+  try{
+    var q=new URLSearchParams(location.search).get('lang');
+    if(q==='en'||q==='ru') initial=q;
+    else { var s=localStorage.getItem('case-lang'); if(s==='en'||s==='ru') initial=s; }
+  }catch(e){}
+  setLang(initial);
+})();
+</script>
+</body>
+</html>

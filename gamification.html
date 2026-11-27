@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ru" data-lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мотивация в приложении для изучения языков — кейс Артемия Аладышева</title>
+<meta name="description" content="Кейс: исследование игрофикации в образовании и система мотивации на Octalysis для языкового EdTech-продукта.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1D2135;
+    --ink-2:#4A5068;
+    --paper:#FFFFFF;
+    --mist:#EEF1F6;
+    --line:#D9DEE8;
+    --white-hat:#0E7C7B;
+    --white-hat-tint:#D7EEED;
+    --black-hat:#8E2C6B;
+    --black-hat-tint:#F2DDEA;
+    --neutral:#5F6788;
+    --neutral-tint:#E1E4EE;
+    --measure:42rem;
+    --display:"Unbounded", "Golos Text", system-ui, sans-serif;
+    --body:"Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html[data-lang="ru"] .en, html[data-lang="en"] .ru{display:none !important}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--white-hat);text-underline-offset:.18em}
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible{outline:3px solid var(--white-hat);outline-offset:3px;border-radius:4px}
+
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;max-width:68rem;margin:0 auto;padding:1rem 1.25rem}
+  .topbar a{color:var(--ink-2);text-decoration:none;font-size:.95rem}
+  .topbar a:hover{color:var(--ink)}
+  .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+  .lang button{font:inherit;font-size:.875rem;font-weight:600;border:0;background:none;color:var(--ink-2);padding:.25rem .8rem;border-radius:999px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+  .wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+  .text{max-width:var(--measure)}
+
+  header.hero{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:3rem;align-items:center;padding:2.5rem 0 3rem}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.15;letter-spacing:-.01em;margin:0 0 1.25rem}
+  .lede{font-size:1.25rem;line-height:1.5;color:var(--ink-2);margin:0;max-width:38rem}
+  .hero-oct{width:100%;height:auto;display:block}
+  .hero-oct a{cursor:pointer}
+
+  dl.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1.25rem 2rem;margin:0 0 3.5rem;padding:1.5rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  dl.meta div{min-width:0}
+  dl.meta dt{font-size:.85rem;color:var(--ink-2);margin:0 0 .2rem}
+  dl.meta dd{margin:0;font-weight:500;line-height:1.4}
+
+  section{margin:0 0 4rem}
+  h2{font-family:var(--display);font-weight:500;font-size:clamp(1.35rem,2.4vw,1.75rem);line-height:1.25;margin:0 0 1rem;letter-spacing:-.005em}
+  h3{font-size:1.1rem;font-weight:600;margin:2rem 0 .6rem}
+  p{margin:0 0 1rem}
+
+  ol.findings{list-style:none;margin:1.75rem 0 0;padding:0;display:grid;gap:1.75rem}
+  ol.findings li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.5rem;padding-top:1.25rem;border-top:1px solid var(--line)}
+  ol.findings .claim{margin:0}
+  ol.findings .claim strong{display:block;font-weight:600;margin-bottom:.25rem}
+  ol.findings .implication{margin:0;color:var(--ink);background:var(--white-hat-tint);border-radius:10px;padding:.85rem 1rem;align-self:start;font-size:.98rem}
+  ol.findings .implication b{display:block;color:var(--white-hat);font-size:.85rem;font-weight:600;margin-bottom:.2rem}
+
+  ul.metrics{margin:1rem 0 1.25rem;padding-left:1.2rem}
+  ul.metrics li{margin:.35rem 0}
+  .keyfind{border-left:4px solid var(--black-hat);padding:.25rem 0 .25rem 1rem;margin:1.25rem 0;font-weight:500}
+
+  .types{display:grid;grid-template-columns:auto 1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:.5rem;margin:1.25rem 0 1rem;max-width:44rem}
+  .types .ax{font-size:.85rem;color:var(--ink-2);display:flex;align-items:center;justify-content:center;text-align:center}
+  .types .ax.row{writing-mode:vertical-rl;transform:rotate(180deg);padding:0 .25rem}
+  .types .cell{background:var(--mist);border-radius:10px;padding:.9rem 1rem;font-size:.95rem;line-height:1.45}
+  .types .cell strong{display:block;font-weight:600;margin-bottom:.2rem}
+  .types .cell .tag{display:none;color:var(--ink-2);font-size:.85rem;margin-bottom:.2rem}
+  .note{color:var(--ink-2);font-size:.98rem}
+
+  /* System */
+  .system{background:var(--mist);border-radius:20px;padding:2.25rem;margin:0 0 4rem}
+  .system .text{margin-bottom:1.75rem}
+  .sys-grid{display:grid;grid-template-columns:minmax(0,25rem) minmax(0,1fr);gap:2.5rem;align-items:start}
+  .oct-wrap{position:sticky;top:1.5rem}
+  .oct{width:100%;height:auto;display:block;user-select:none}
+  .oct .wedge{cursor:pointer;outline:none}
+  .oct .wedge path{stroke:#fff;stroke-width:3;transition:opacity .2s ease}
+  .oct .wedge text{font-family:var(--display);font-weight:700;font-size:30px;fill:#fff;pointer-events:none}
+  .oct .wedge:focus-visible path{stroke:var(--ink);stroke-width:5}
+  .oct.has-sel .wedge:not(.on) path{opacity:.22}
+  .oct .wedge.on path{opacity:1}
+  .axis-legend{display:grid;grid-template-columns:1fr 1fr;gap:.35rem 1rem;font-size:.85rem;color:var(--ink-2);margin-top:1rem}
+  .swatch{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;vertical-align:-.08rem;margin-right:.4rem}
+
+  .drives{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin:0 0 1.25rem;padding:0;list-style:none}
+  .drives button{width:100%;text-align:left;font:inherit;font-size:.92rem;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.5rem .7rem;cursor:pointer;color:var(--ink);display:flex;gap:.55rem;align-items:center}
+  .drives button .n{font-family:var(--display);font-weight:700;font-size:.85rem;color:#fff;border-radius:6px;min-width:1.6rem;height:1.6rem;display:inline-flex;align-items:center;justify-content:center}
+  .drives button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+
+  .detail{background:#fff;border-radius:14px;padding:1.1rem 1.25rem;margin:0 0 1.25rem;min-height:7.5rem}
+  .detail h3{margin:0 0 .35rem;font-size:1.1rem}
+  .detail .orig{color:var(--ink-2);font-size:.88rem;margin:0 0 .6rem}
+  .detail p{margin:0 0 .5rem;font-size:.98rem}
+  .detail p:last-child{margin-bottom:0}
+  .detail .lbl{font-weight:600}
+  .reset{font:inherit;font-size:.88rem;background:none;border:0;color:var(--white-hat);text-decoration:underline;text-underline-offset:.18em;cursor:pointer;padding:0;margin-top:.4rem}
+
+  .mechs{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+  .mechs button{width:100%;text-align:left;font:inherit;font-size:.95rem;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.55rem .75rem;cursor:pointer;color:var(--ink);display:flex;justify-content:space-between;gap:.75rem;align-items:center;transition:opacity .2s ease}
+  .mechs button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .mechs.filtered button:not(.match){opacity:.35}
+  .dots{display:inline-flex;gap:3px;flex-shrink:0}
+  .dot{font-family:var(--display);font-weight:700;font-size:.68rem;color:#fff;width:1.25rem;height:1.25rem;border-radius:5px;display:inline-flex;align-items:center;justify-content:center}
+  .mech-desc{display:none;margin:.4rem .2rem .6rem;font-size:.92rem;color:var(--ink-2)}
+  .mechs-title{font-size:.9rem;color:var(--ink-2);margin:0 0 .5rem}
+
+  table.plan{width:100%;border-collapse:collapse;margin:1.25rem 0 0;font-size:.98rem}
+  table.plan th{text-align:left;font-weight:600;font-size:.88rem;color:var(--ink-2);border-bottom:2px solid var(--ink);padding:.5rem .75rem .5rem 0}
+  table.plan td{border-bottom:1px solid var(--line);padding:.7rem .75rem .7rem 0;vertical-align:top}
+  table.plan td:first-child{font-weight:500;width:40%}
+  table.plan tr.guard td:first-child{color:var(--black-hat)}
+
+  ul.guards{margin:1rem 0 0;padding-left:1.2rem}
+  ul.guards li{margin:.55rem 0}
+
+  footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 3rem;color:var(--ink-2);font-size:.95rem}
+  footer p{margin:.25rem 0}
+
+  @media (max-width:860px){
+    header.hero{grid-template-columns:1fr;gap:1.5rem;padding-top:1rem}
+    .hero-oct-wrap{display:none}
+    .sys-grid{grid-template-columns:1fr}
+    .oct-wrap{max-width:22rem;margin:0 auto;width:100%;position:static}
+    ol.findings li{grid-template-columns:1fr;gap:.75rem}
+    .system{padding:1.5rem 1.1rem;border-radius:14px}
+    .detail.is-mech{display:none}
+    .mech-desc{display:block}
+  }
+  @media (max-width:560px){
+    body{font-size:1rem}
+    .types{grid-template-columns:1fr;grid-template-rows:none}
+    .types .ax{display:none}
+    .types .cell .tag{display:block}
+    .drives{grid-template-columns:1fr}
+    table.plan, table.plan tbody, table.plan tr, table.plan td{display:block;width:100%}
+    table.plan thead{display:none}
+    table.plan tr{border-bottom:1px solid var(--line);padding:.6rem 0}
+    table.plan td{border:0;padding:.1rem 0}
+    table.plan td:first-child{width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Навигация">
+  <a href="./"><span class="ru">← Портфолио</span><span class="en">← Portfolio</span></a>
+  <div class="lang" role="group" aria-label="Язык / Language">
+    <button type="button" data-set-lang="ru" aria-pressed="true">RU</button>
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <header class="hero">
+    <div>
+      <h1>
+        <span class="ru">Мотивация в приложении для изучения языков: от исследования к системе</span>
+        <span class="en">Motivation design for a language-learning app: from research to a system</span>
+      </h1>
+      <p class="lede">
+        <span class="ru">Я разобрал, как работает игрофикация в образовании, и спроектировал систему мотивации на фреймворке Octalysis для EdTech-стартапа на ранней стадии.</span>
+        <span class="en">I studied how gamification works in education and designed a motivation system on the Octalysis framework for an early-stage EdTech startup.</span>
+      </p>
+    </div>
+    <div class="hero-oct-wrap" aria-hidden="true">
+      <svg class="hero-oct" id="heroOct" viewBox="0 0 400 400"></svg>
+    </div>
+  </header>
+
+  <dl class="meta">
+    <div><dt><span class="ru">Роль</span><span class="en">Role</span></dt>
+      <dd><span class="ru">Продакт-менеджер: исследование и дизайн системы</span><span class="en">Product manager: research and system design</span></dd></div>
+    <div><dt><span class="ru">Продукт</span><span class="en">Product</span></dt>
+      <dd><span class="ru">Адаптивное приложение для изучения языков, freemium</span><span class="en">Adaptive language-learning app, freemium</span></dd></div>
+    <div><dt><span class="ru">Год</span><span class="en">Year</span></dt><dd>2023</dd></div>
+    <div><dt><span class="ru">Объём работы</span><span class="en">Scope</span></dt>
+      <dd><span class="ru">Исследование на 50 страниц и проект системы на 18</span><span class="en">A 50-page research review and an 18-page system design</span></dd></div>
+    <div><dt><span class="ru">Статус</span><span class="en">Status</span></dt>
+      <dd><span class="ru">Принято командой, внедряется поэтапно</span><span class="en">Accepted by the team, rolling out in stages</span></dd></div>
+  </dl>
+
+  <section class="text" id="context">
+    <h2><span class="ru">Задача</span><span class="en">The problem</span></h2>
+    <p class="ru">Языковое приложение живёт ежедневной практикой: пропустил день, потом второй — и привычка рвётся. Команде нужна была система мотивации, которая возвращает людей каждый день и при этом не превращает обучение в охоту за баллами.</p>
+    <p class="en">A language app lives on daily practice: skip a day, then another, and the habit is gone. The team needed a motivation system that brings people back every day without turning learning into a hunt for points.</p>
+    <p class="ru">Продукт — адаптивное приложение для изучения языков с бесплатной базой и платной подпиской. Название продукта и внутренние данные я не раскрываю.</p>
+    <p class="en">The product is an adaptive language-learning app with a free core and a paid subscription. I don't disclose the product's name or internal data.</p>
+  </section>
+
+  <section id="research">
+    <div class="text">
+      <h2><span class="ru">Исследование: что на самом деле работает</span><span class="en">Research: what actually works</span></h2>
+      <p class="ru">Прежде чем что-то проектировать, я собрал исследование на 50 страниц: примеры из образования и IT, поведенческая психология, теория мотивации и типичные ошибки. Вот шесть выводов, которые легли в основу дизайна.</p>
+      <p class="en">Before designing anything, I put together a 50-page review: examples from education and IT, behavioural psychology, motivation theory and common mistakes. Six findings shaped the design.</p>
+    </div>
+    <ol class="findings">
+      <li>
+        <p class="claim">
+          <span class="ru"><strong>Большая часть «геймификации» — карго-культ.</strong>Баллы, бейджи и рейтинги копируют у успешных продуктов, не понимая механизма за ними. Итог — короткий всплеск интереса и пустая активность ради наград.</span>
+          <span class="en"><strong>Most “gamification” is cargo cult.</strong>Points, badges and leaderboards get copied from successful products without the mechanism behind them. The result is a short spike of interest and empty activity for the sake of rewards.</span>
+        </p>
+        <p class="implication"><b><span class="ru">В дизайне</span><span class="en">In the design</span></b>
+          <span class="ru">Ни одна механика не попадает в систему без ответа на вопрос, какое поведение она поддерживает.</span>
+          <span class="en">No mechanic gets in without an answer to which behaviour it supports.</span></p>
+      </li>
+      <li>
+        <p class="claim">
+          <span class="ru"><strong>Рейтинги демотивируют целые группы.</strong>Отстающих, перфекционистов, интровертов, людей с особенностями обучения и всех, кому не нужна конкуренция.</span>
+          <span class="en"><strong>Leaderboards demotivate whole groups.</strong>People at the bottom, perfectionists, introverts, learners with learning differences and anyone who doesn't care for competition.</span>
+        </p>
+        <p class="implication"><b><span class="ru">В дизайне</span><span class="en">In the design</span></b>
+          <span class="ru">Соревнование — по желанию и внутри групп одного уровня. Есть способы получить признание без публичного рейтинга.</span>
+          <span class="en">Competition is opt-in and runs within groups of similar level. There are ways to be recognised without a public ranking.</span></p>
+      </li>
+      <li>
+        <p class="claim">
+          <span class="ru"><strong>Расписание наград меняет поведение.</strong>Награда за каждое действие быстро учит, но привычка гаснет, как только награду убирают. Непредсказуемые награды держат сильнее всего — но это механика игрового автомата.</span>
+          <span class="en"><strong>The reward schedule shapes behaviour.</strong>Rewarding every action teaches fast, but the habit fades once the reward stops. Unpredictable rewards hold strongest — and that is the slot-machine mechanic.</span>
+        </p>
+        <p class="implication"><b><span class="ru">В дизайне</span><span class="en">In the design</span></b>
+          <span class="ru">Непредсказуемость — приправа (сюрпризы, сундуки), а не основа обучения.</span>
+          <span class="en">Unpredictability is a seasoning (surprises, chests), not the core of learning.</span></p>
+      </li>
+      <li>
+        <p class="claim">
+          <span class="ru"><strong>Внешняя награда помогает, только если сообщает о мастерстве и оставляет выбор.</strong>Награда, которая ощущается как контроль, гасит внутреннюю мотивацию — это теория когнитивной оценки.</span>
+          <span class="en"><strong>An external reward helps only when it signals competence and leaves room for choice.</strong>A reward that feels like control kills intrinsic motivation — that's cognitive evaluation theory.</span>
+        </p>
+        <p class="implication"><b><span class="ru">В дизайне</span><span class="en">In the design</span></b>
+          <span class="ru">Бейдж признаёт навык, а не платит за действие. Цель и траекторию пользователь выбирает сам.</span>
+          <span class="en">A badge recognises a skill instead of paying for an action. Learners choose their own goals and paths.</span></p>
+      </li>
+      <li>
+        <p class="claim">
+          <span class="ru"><strong>Соревнование — игра с нулевой суммой, сотрудничество — нет.</strong>В языке выигрывает совместная работа: каждый получает пользу от успеха группы.</span>
+          <span class="en"><strong>Competition is zero-sum; cooperation isn't.</strong>Language learning gains from working together, where everyone benefits from the group's success.</span>
+        </p>
+        <p class="implication"><b><span class="ru">В дизайне</span><span class="en">In the design</span></b>
+          <span class="ru">Социальные механики строятся вокруг партнёров и гильдий, а не только вокруг таблицы лидеров.</span>
+          <span class="en">Social mechanics are built around buddies and guilds, not just a leaderboard.</span></p>
+      </li>
+      <li>
+        <p class="claim">
+          <span class="ru"><strong>Ошибки повторяются от проекта к проекту.</strong>Непонятные правила, их смена по ходу игры, сложный вход, слишком большие или слишком лёгкие уровни, награды за каждую мелочь, игрофикация там, где она не нужна.</span>
+          <span class="en"><strong>The same mistakes recur from project to project.</strong>Unclear rules, rules that change mid-game, a hard entry, levels too far apart or too easy, rewards for every trifle, gamification where it isn't needed.</span>
+        </p>
+        <p class="implication"><b><span class="ru">В дизайне</span><span class="en">In the design</span></b>
+          <span class="ru">Этот список стал чек-листом для проверки каждой механики.</span>
+          <span class="en">The list became a checklist for every mechanic.</span></p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="text" id="teardown">
+    <h2><span class="ru">Разбор: как это устроено у Duolingo</span><span class="en">Teardown: how Duolingo does it</span></h2>
+    <p class="ru">Чтобы понять, какие механики работают именно в языковом продукте, я разобрал Duolingo по трём осям: бизнес-метрики, типы пользователей и целевые действия.</p>
+    <p class="en">To see which mechanics work in a language product specifically, I took Duolingo apart along three axes: business metrics, user types and desired actions.</p>
+
+    <h3><span class="ru">Бизнес-метрики</span><span class="en">Business metrics</span></h3>
+    <ul class="metrics">
+      <li><span class="ru">Выручка</span><span class="en">Revenue</span></li>
+      <li><span class="ru">Липкость продукта, DAU/MAU. Активным считается тот, кто выполнил дневную цель по опыту</span><span class="en">Stickiness, DAU/MAU. An active user is one who hits the daily XP goal</span></li>
+      <li><span class="ru">Удержание пользователей</span><span class="en">User retention</span></li>
+      <li><span class="ru">Темп роста аудитории</span><span class="en">User growth rate</span></li>
+      <li><span class="ru">Среднее число ошибок в контрольных тестах — метрика качества обучения</span><span class="en">Average errors per checkpoint quiz — the learning-quality metric</span></li>
+    </ul>
+    <p class="keyfind">
+      <span class="ru">Последняя метрика — главная находка разбора. Внешние награды могут поднять все остальные цифры и при этом ухудшить само обучение.</span>
+      <span class="en">The last one was the key find. External rewards can lift every other number while making learning itself worse.</span>
+    </p>
+
+    <h3><span class="ru">Типы пользователей</span><span class="en">User types</span></h3>
+    <div class="types">
+      <div class="ax" aria-hidden="true"></div>
+      <div class="ax"><span class="ru">Социальный</span><span class="en">Social</span></div>
+      <div class="ax"><span class="ru">Индивидуальный</span><span class="en">Individual</span></div>
+      <div class="ax row"><span class="ru">Прилежный</span><span class="en">Studious</span></div>
+      <div class="cell"><strong><span class="ru">Великодушный</span><span class="en">Big-hearted</span></strong>
+        <span class="tag"><span class="ru">Социальный и прилежный</span><span class="en">Social and studious</span></span>
+        <span class="ru">Учит язык ради общения, любит помогать другим и наставлять новичков.</span>
+        <span class="en">Learns to connect with people, likes helping others and mentoring newcomers.</span></div>
+      <div class="cell"><strong><span class="ru">Самодвижущийся</span><span class="en">Self-moving</span></strong>
+        <span class="tag"><span class="ru">Индивидуальный и прилежный</span><span class="en">Individual and studious</span></span>
+        <span class="ru">Ценит обучение само по себе, следит за прогрессом, не терпит пустой траты времени.</span>
+        <span class="en">Values learning for its own sake, tracks progress, can't stand wasted time.</span></div>
+      <div class="ax row"><span class="ru">Непринуждённый</span><span class="en">Casual</span></div>
+      <div class="cell"><strong><span class="ru">Общительный</span><span class="en">Sociable</span></strong>
+        <span class="tag"><span class="ru">Социальный и непринуждённый</span><span class="en">Social and casual</span></span>
+        <span class="ru">Занимается в свободную минуту, в первую очередь чтобы общаться с людьми.</span>
+        <span class="en">Practises in spare moments, mainly to talk to people.</span></div>
+      <div class="cell"><strong><span class="ru">Вдохновлённый</span><span class="en">Inspired</span></strong>
+        <span class="tag"><span class="ru">Индивидуальный и непринуждённый</span><span class="en">Individual and casual</span></span>
+        <span class="ru">Занимается сам по себе, когда есть время, и не гонится за быстрым прогрессом.</span>
+        <span class="en">Practises alone whenever there's time and doesn't chase fast progress.</span></div>
+    </div>
+    <p class="note">
+      <span class="ru">Одна механика не зацепит всех четверых, поэтому система собрана из нескольких драйверов сразу.</span>
+      <span class="en">No single mechanic hooks all four, so the system combines several drives at once.</span>
+    </p>
+
+    <h3><span class="ru">Целевые действия</span><span class="en">Desired actions</span></h3>
+    <p class="ru">Заниматься каждый день, проходить новые уроки, повторять старые по интервалам, выполнять дневную цель, задавать вопросы и помогать другим на форуме, приглашать друзей и делиться достижениями.</p>
+    <p class="en">Practise every day, take new lessons, review old ones on a spaced schedule, hit the daily goal, ask and answer questions on the forum, invite friends and share achievements.</p>
+  </section>
+
+  <section class="system" id="system" aria-labelledby="sys-title">
+    <div class="text">
+      <h2 id="sys-title"><span class="ru">Система: восемь драйверов, тринадцать механик</span><span class="en">The system: eight drives, thirteen mechanics</span></h2>
+      <p class="ru">Octalysis делит мотивацию на восемь драйверов. Верхние, «белые», дают чувство смысла и роста. Нижние, «чёрные», создают срочность и азарт. Драйверы слева опираются на внешнюю мотивацию, справа — на внутреннюю. Выберите драйвер, чтобы увидеть механики, которые на него работают, или механику — чтобы увидеть её драйверы.</p>
+      <p class="en">Octalysis splits motivation into eight core drives. The top, “white hat” drives give a sense of meaning and growth. The bottom, “black hat” drives create urgency and excitement. Drives on the left lean on extrinsic motivation, those on the right on intrinsic. Pick a drive to see the mechanics built on it, or a mechanic to see its drives.</p>
+    </div>
+    <div class="sys-grid">
+      <div class="oct-wrap">
+        <svg class="oct" id="oct" viewBox="0 0 400 400" role="group" aria-label="Octalysis"></svg>
+        <div class="axis-legend">
+          <span><i class="swatch" style="background:var(--white-hat)"></i><span class="ru">Белые: смысл и рост</span><span class="en">White hat: meaning, growth</span></span>
+          <span><i class="swatch" style="background:var(--black-hat)"></i><span class="ru">Чёрные: срочность, азарт</span><span class="en">Black hat: urgency, thrill</span></span>
+          <span><i class="swatch" style="background:var(--neutral)"></i><span class="ru">Работают в обе стороны</span><span class="en">Can go either way</span></span>
+          <span><span class="ru">Слева — внешняя мотивация, справа — внутренняя</span><span class="en">Left: extrinsic, right: intrinsic</span></span>
+        </div>
+      </div>
+      <div>
+        <ul class="drives" id="drives"></ul>
+        <div class="detail" id="detail" aria-live="polite"></div>
+        <p class="mechs-title"><span class="ru">Механики</span><span class="en">Mechanics</span></p>
+        <ul class="mechs" id="mechs"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="text" id="guardrails">
+    <h2><span class="ru">Как не навредить обучению</span><span class="en">Keeping learning first</span></h2>
+    <p class="ru">Самый большой риск геймификации в образовании — вырастить вовлечённость за счёт качества обучения. Поэтому в систему встроены ограничители.</p>
+    <p class="en">The biggest risk of gamification in education is growing engagement at the expense of learning. So the system has guardrails built in.</p>
+    <ul class="guards">
+      <li><span class="ru">Метрика качества обучения стоит рядом с метриками вовлечения. Если ошибок на контрольных стало больше, механика не работает, даже если DAU вырос.</span><span class="en">A learning-quality metric sits next to the engagement metrics. If checkpoint errors go up, the mechanic fails even if DAU grows.</span></li>
+      <li><span class="ru">Контрольные точки вместо обнуления серии. Страх потерять серию давит и мешает учиться, поэтому откат мягкий.</span><span class="en">Milestones instead of a streak reset. Fear of losing a streak adds stress and hurts learning, so the fall is soft.</span></li>
+      <li><span class="ru">Соревнование по желанию и в своей лиге.</span><span class="en">Competition is opt-in and within your own league.</span></li>
+      <li><span class="ru">Баланс белых и чёрных драйверов. Срочность и азарт помогают привычке, но не становятся основой.</span><span class="en">Balance of white and black hat drives. Urgency and thrill help the habit but never become the foundation.</span></li>
+      <li><span class="ru">Механики Duolingo — ориентир, а не шаблон. Каждая проверяется на типах пользователей нашего продукта.</span><span class="en">Duolingo's mechanics are a reference, not a template. Each is checked against our own user types.</span></li>
+    </ul>
+  </section>
+
+  <section class="text" id="measure">
+    <h2><span class="ru">Что измерять</span><span class="en">What to measure</span></h2>
+    <p class="ru">Система внедряется поэтапно, итоговых цифр пока нет, а внутренние данные продукта я не раскрываю. Вот как я предлагаю проверять каждую механику: выкатывать по одной и сравнивать через A/B-тест.</p>
+    <p class="en">The system is rolling out in stages, there are no final numbers yet, and I don't disclose the product's internal data. Here's how I propose to validate each mechanic: ship them one at a time and compare through an A/B test.</p>
+    <table class="plan">
+      <thead><tr><th><span class="ru">Метрика</span><span class="en">Metric</span></th><th><span class="ru">Что она покажет</span><span class="en">What it tells us</span></th></tr></thead>
+      <tbody>
+        <tr><td><span class="ru">Удержание D1, D7, D30</span><span class="en">D1, D7, D30 retention</span></td><td><span class="ru">Главный результат: возвращаются ли люди</span><span class="en">The main outcome: do people come back</span></td></tr>
+        <tr><td>DAU/MAU</td><td><span class="ru">Складывается ли привычка заниматься каждый день</span><span class="en">Whether a daily habit is forming</span></td></tr>
+        <tr><td><span class="ru">Доля поставивших цель на онбординге</span><span class="en">Share of users who set a goal at onboarding</span></td><td><span class="ru">Работает ли первый шаг всей системы</span><span class="en">Whether the system's first step works</span></td></tr>
+        <tr><td><span class="ru">Продолжение занятий после срыва серии</span><span class="en">Return rate after a broken streak</span></td><td><span class="ru">Смягчают ли контрольные точки отток</span><span class="en">Whether milestones soften churn</span></td></tr>
+        <tr><td><span class="ru">Конверсия в платную подписку</span><span class="en">Conversion to paid</span></td><td><span class="ru">Превращается ли вовлечённость в деньги</span><span class="en">Whether engagement turns into revenue</span></td></tr>
+        <tr class="guard"><td><span class="ru">Ошибки в контрольных тестах</span><span class="en">Checkpoint quiz errors</span></td><td><span class="ru">Ограничитель: не страдает ли обучение</span><span class="en">Guardrail: is learning suffering</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="text" id="takeaways">
+    <h2><span class="ru">Статус и выводы</span><span class="en">Status and takeaways</span></h2>
+    <p class="ru">Систему я предложил команде в 2023 году. Её приняли, и сейчас она внедряется поэтапно: объём большой, поэтому работа идёт небыстро. Отсюда и формат кейса — дизайн и план проверки, а не отчёт о результатах.</p>
+    <p class="en">I proposed the system to the team in 2023. It was accepted and is now rolling out in stages; it's a large piece of work, so progress is steady rather than fast. Hence the format: a design and a validation plan, not a results report.</p>
+    <ul class="guards">
+      <li><span class="ru">Форма не важнее содержания: бейдж без механизма за ним — декорация.</span><span class="en">Form doesn't beat substance: a badge without a mechanism behind it is decoration.</span></li>
+      <li><span class="ru">Чужие механики нельзя копировать вслепую, даже из самых успешных продуктов.</span><span class="en">Never copy mechanics blindly, even from the most successful products.</span></li>
+      <li><span class="ru">Обучение нужно измерять вместе с вовлечённостью. Иначе можно вырастить метрики и потерять продукт.</span><span class="en">Measure learning alongside engagement. Otherwise you can grow the metrics and lose the product.</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <p><span class="ru">Артемий Аладышев, продакт-менеджер в EdTech и AI</span><span class="en">Artemy Aladyshev, product manager in EdTech and AI</span></p>
+    <p><a href="mailto:artemy96@list.ru">artemy96@list.ru</a>, <a href="https://www.linkedin.com/in/kosinrin/">LinkedIn</a></p>
+    <p><span class="ru">Другие кейсы:</span><span class="en">More cases:</span> <a href="biopassport.html"><span class="ru">Биопаспорт</span><span class="en">Biopassport</span></a>, <a href="media-club.html"><span class="ru">Медиаклуб</span><span class="en">Media club</span></a></p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var DRIVES = {
+    1:{hat:'white', ru:'Миссия', en:'Epic meaning', orig:'Epic Meaning & Calling',
+       dru:'Чувство причастности к чему-то большему, чем ты сам.', den:'A sense of being part of something bigger than yourself.',
+       aru:'Ясная миссия продукта и возможность пожертвовать токены на образование детей из малообеспеченных семей.', aen:'A clear product mission and a way to donate tokens to education for children from low-income families.'},
+    2:{hat:'white', ru:'Достижение', en:'Accomplishment', orig:'Development & Accomplishment',
+       dru:'Прогресс, мастерство, преодоление трудностей.', den:'Progress, mastery, overcoming challenges.',
+       aru:'Бейджи, очки, рейтинги и сертификаты, которые отражают реальный прогресс.', aen:'Badges, points, rankings and certificates that reflect real progress.'},
+    3:{hat:'white', ru:'Творчество', en:'Empowerment', orig:'Empowerment of Creativity & Feedback',
+       dru:'Самовыражение, свобода выбора и обратная связь.', den:'Self-expression, freedom of choice and feedback.',
+       aru:'Пользователи предлагают слова и фразы, собирают свои уроки и траектории.', aen:'Learners suggest words and phrases, build their own lessons and paths.'},
+    4:{hat:'neutral', ru:'Владение', en:'Ownership', orig:'Ownership & Possession',
+       dru:'Ощущение «это моё»: чем больше вложил, тем сильнее привязанность.', den:'The feeling of “this is mine”: the more you invest, the stronger the attachment.',
+       aru:'Свой профиль, аватар и настройки обучения; питомец, который растёт вместе с пользователем.', aen:'Your own profile, avatar and learning settings; a pet that grows with you.'},
+    5:{hat:'neutral', ru:'Социальное влияние', en:'Social influence', orig:'Social Influence & Relatedness',
+       dru:'Признание, наставничество, сравнение с другими.', den:'Recognition, mentorship, comparison with others.',
+       aru:'Друзья, гильдии, партнёры по обучению, обмен достижениями.', aen:'Friends, guilds, learning buddies, shared achievements.'},
+    6:{hat:'black', ru:'Дефицит', en:'Scarcity', orig:'Scarcity & Impatience',
+       dru:'Ценность редкого и ограниченного по времени.', den:'The value of what is rare or time-limited.',
+       aru:'Ограниченные события, задания на день, редкие награды за длинные серии.', aen:'Limited-time events, daily tasks, rare rewards for long streaks.'},
+    7:{hat:'black', ru:'Непредсказуемость', en:'Unpredictability', orig:'Unpredictability & Curiosity',
+       dru:'Любопытство и сюрприз.', den:'Curiosity and surprise.',
+       aru:'Случайные бонусы, сундуки, мини-игры и неожиданный контент.', aen:'Random bonuses, chests, mini-games and unexpected content.'},
+    8:{hat:'black', ru:'Избегание потерь', en:'Loss avoidance', orig:'Loss & Avoidance',
+       dru:'Страх потерять прогресс или упустить возможность.', den:'Fear of losing progress or missing out.',
+       aru:'Напоминания, дополнительные попытки и восстановление серии — чтобы снизить тревогу, а не давить.', aen:'Reminders, extra attempts and streak recovery — to ease anxiety, not to pressure.'}
+  };
+  var MECHS = [
+    {ru:'Культура и история языка', en:'Culture lessons', d:[2,5,7],
+     tru:'Уроки о культуре, искусстве и истории языка в форме историй и маршрутов.', ten:'Lessons on the culture, art and history behind the language, told as stories and journeys.'},
+    {ru:'Цель на онбординге', en:'Goal setting at onboarding', d:[2,3,4],
+     tru:'Пользователь ставит цель — например, «B2 за 12 месяцев, потому что переезжаю», — и курс строится под неё.', ten:'The learner sets a goal — say, “B2 in 12 months because I’m moving” — and the course is built around it.'},
+    {ru:'Публичная цель', en:'Goal sharing', d:[2,5],
+     tru:'Поделился целью с друзьями — открыл особый контент. Публичное обязательство повышает шанс дойти до конца.', ten:'Share your goal with friends to unlock special content. A public commitment raises the odds of finishing.'},
+    {ru:'Своя траектория', en:'Custom learning path', d:[3,4],
+     tru:'Базовые уроки обязательны, остальное — на выбор: готовые шаблоны траекторий или свои темы.', ten:'Core lessons are required; the rest is up to you: path templates or your own topics.'},
+    {ru:'Партнёр по обучению', en:'Learning buddy', d:[2,5,7],
+     tru:'Пара с похожими целями: практика общения, общие серии, можно спасти серию партнёра.', ten:'A pair with similar goals: conversation practice, shared streaks, and you can save your buddy’s streak.'},
+    {ru:'Задания на день', en:'Dailies', d:[2,7],
+     tru:'Список дел на день из цели, графика и интервального повторения — чтобы на поздних этапах не теряться.', ten:'A daily to-do list built from the goal, schedule and spaced repetition, so learners don’t get lost later on.'},
+    {ru:'Свои напоминания', en:'Custom reminders', d:[3,4],
+     tru:'Пользователь выбирает время и тон уведомлений: вдохновляющий, ироничный, строгий.', ten:'Learners pick the time and tone of notifications: inspiring, playful, strict.'},
+    {ru:'Контрольные точки серии', en:'Streak milestones', d:[2,4,8],
+     tru:'Сорвал серию на 432-й день — откатился к 400, а не к нулю. Редкая награда за 60 дней подряд помогает закрепить привычку.', ten:'Break your streak on day 432 and drop to 400, not to zero. A rare reward for 60 days in a row helps lock in the habit.'},
+    {ru:'Гильдии', en:'Guilds', d:[1,2,5,8],
+     tru:'Команды соревнуются в коллективных викторинах, опытные участники наставляют новичков.', ten:'Teams compete in group quizzes; experienced members mentor newcomers.'},
+    {ru:'Питомец-компаньон', en:'Pet companion', d:[2,3,4,5,6,8],
+     tru:'Питомец растёт, пока ты учишься, и слабеет, если пропадаешь. Его кастомизация — понятный повод платить.', ten:'The pet grows while you learn and weakens if you disappear. Customising it is a natural reason to pay.'},
+    {ru:'Донаты на образование', en:'Donations for education', d:[1,2,5],
+     tru:'Токены можно пожертвовать на образование детей из малообеспеченных семей, программу оплачивают спонсоры.', ten:'Tokens can be donated to education for children from low-income families; sponsors fund the programme.'},
+    {ru:'Сундуки и сезонный пропуск', en:'Chests and season pass', d:[2,6,7,8],
+     tru:'Набрал нужное число очков за неделю — открыл сундук. Чем больше опыта за сезон, тем выше шанс на редкий предмет.', ten:'Earn enough points in a week to open a chest. The more XP in a season, the higher the chance of a rare item.'},
+    {ru:'Подсказки в интерфейсе', en:'Coach marks', d:[2,7],
+     tru:'Подсветка советов, правил грамматики и форума прямо внутри урока.', ten:'Highlights for tips, grammar rules and the forum right inside the lesson.'}
+  ];
+  var ANG = {1:-90, 3:-45, 5:0, 7:45, 8:90, 6:135, 4:180, 2:-135};
+  var COLORS = {white:'var(--white-hat)', black:'var(--black-hat)', neutral:'var(--neutral)'};
+  var state = {lang:'ru', drive:null, mech:null};
+
+  function pt(cx,cy,r,deg){var a=deg*Math.PI/180;return [cx+r*Math.cos(a), cy+r*Math.sin(a)];}
+  function wedgePath(cx,cy,r,center){
+    var a=pt(cx,cy,r,center-22.5), b=pt(cx,cy,r,center+22.5);
+    return 'M'+cx+' '+cy+' L'+a[0].toFixed(1)+' '+a[1].toFixed(1)+' L'+b[0].toFixed(1)+' '+b[1].toFixed(1)+' Z';
+  }
+  var NS='http://www.w3.org/2000/svg';
+  function buildOct(svg, interactive){
+    svg.innerHTML='';
+    [1,2,3,4,5,6,7,8].forEach(function(n){
+      var g=document.createElementNS(NS,'g');
+      g.setAttribute('class','wedge'); g.dataset.n=n;
+      var p=document.createElementNS(NS,'path');
+      p.setAttribute('d', wedgePath(200,200,190,ANG[n]));
+      p.setAttribute('fill', COLORS[DRIVES[n].hat]);
+      if(!interactive){p.setAttribute('stroke','#fff');p.setAttribute('stroke-width','3');}
+      g.appendChild(p);
+      var t=document.createElementNS(NS,'text');
+      var c=pt(200,200,128,ANG[n]);
+      t.setAttribute('x',c[0].toFixed(1)); t.setAttribute('y',(c[1]+11).toFixed(1));
+      t.setAttribute('text-anchor','middle');
+      if(!interactive){t.setAttribute('fill','#fff');t.setAttribute('font-family','Unbounded, sans-serif');t.setAttribute('font-weight','700');t.setAttribute('font-size','30');}
+      t.textContent=n; g.appendChild(t);
+      if(interactive){
+        g.setAttribute('tabindex','0'); g.setAttribute('role','button');
+        g.addEventListener('click',function(){selectDrive(n);});
+        g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();selectDrive(n);}});
+      }
+      svg.appendChild(g);
+    });
+  }
+  var oct=document.getElementById('oct');
+  buildOct(oct,true);
+  var hero=document.getElementById('heroOct'); if(hero) buildOct(hero,false);
+
+  function dotsHtml(list){return '<span class="dots" aria-hidden="true">'+list.map(function(n){return '<span class="dot" style="background:'+COLORS[DRIVES[n].hat]+'">'+n+'</span>';}).join('')+'</span>';}
+  function L(o,k){return o[k+state.lang] || o[state.lang];}
+
+  function renderLists(){
+    var dl=document.getElementById('drives'); dl.innerHTML='';
+    [1,2,3,4,5,6,7,8].forEach(function(n){
+      var li=document.createElement('li'); var b=document.createElement('button');
+      b.type='button'; b.setAttribute('aria-pressed', state.drive===n?'true':'false');
+      b.innerHTML='<span class="n" style="background:'+COLORS[DRIVES[n].hat]+'">'+n+'</span><span>'+DRIVES[n][state.lang]+'</span>';
+      b.addEventListener('click',function(){selectDrive(n);});
+      li.appendChild(b); dl.appendChild(li);
+    });
+    var ml=document.getElementById('mechs'); ml.innerHTML='';
+    ml.classList.toggle('filtered', state.drive!==null);
+    MECHS.forEach(function(m,i){
+      var li=document.createElement('li'); var b=document.createElement('button');
+      b.type='button'; b.setAttribute('aria-pressed', state.mech===i?'true':'false');
+      if(state.drive!==null && m.d.indexOf(state.drive)>-1) b.classList.add('match');
+      b.innerHTML='<span>'+m[state.lang]+'</span>'+dotsHtml(m.d);
+      b.addEventListener('click',function(){selectMech(i);});
+      li.appendChild(b);
+      if(state.mech===i){
+        var pd=document.createElement('p'); pd.className='mech-desc';
+        pd.textContent=L(m,'t')+' '+(state.lang==='ru'?'Драйверы: ':'Drives: ')+m.d.map(function(n){return DRIVES[n][state.lang];}).join(', ')+'.';
+        li.appendChild(pd);
+      }
+      ml.appendChild(li);
+    });
+  }
+  function renderOct(){
+    var on=[];
+    if(state.drive!==null) on=[state.drive];
+    else if(state.mech!==null) on=MECHS[state.mech].d;
+    oct.classList.toggle('has-sel', on.length>0);
+    Array.prototype.forEach.call(oct.querySelectorAll('.wedge'),function(g){
+      var n=+g.dataset.n; g.classList.toggle('on', on.indexOf(n)>-1);
+      g.setAttribute('aria-pressed', state.drive===n?'true':'false');
+      g.setAttribute('aria-label', n+'. '+DRIVES[n][state.lang]);
+    });
+  }
+  function renderDetail(){
+    var d=document.getElementById('detail'); var ru=state.lang==='ru'; d.classList.toggle('is-mech', state.mech!==null);
+    var resetTxt = ru?'Сбросить выбор':'Clear selection';
+    if(state.drive!==null){
+      var x=DRIVES[state.drive];
+      var count=MECHS.filter(function(m){return m.d.indexOf(state.drive)>-1;}).length;
+      d.innerHTML='<h3>'+state.drive+'. '+x[state.lang]+'</h3><p class="orig">'+x.orig+'</p><p>'+L(x,'d')+'</p><p><span class="lbl">'+(ru?'В этом продукте: ':'In this product: ')+'</span>'+L(x,'a')+'</p><p class="orig">'+(ru?('Механик на этом драйвере: '+count):('Mechanics on this drive: '+count))+'</p><button type="button" class="reset">'+resetTxt+'</button>';
+    } else if(state.mech!==null){
+      var m=MECHS[state.mech];
+      d.innerHTML='<h3>'+m[state.lang]+'</h3><p>'+L(m,'t')+'</p><p class="orig">'+(ru?'Драйверы: ':'Drives: ')+m.d.map(function(n){return n+' '+DRIVES[n][state.lang];}).join(', ')+'</p><button type="button" class="reset">'+resetTxt+'</button>';
+    } else {
+      d.innerHTML= ru
+        ? '<p>Выберите драйвер на восьмиугольнике или в списке, чтобы увидеть, как он работает в продукте и какие механики на нём держатся. Цифры рядом с механиками — её драйверы.</p>'
+        : '<p>Pick a drive on the octagon or in the list to see how it works in the product and which mechanics rely on it. The numbers next to each mechanic are its drives.</p>';
+    }
+    var r=d.querySelector('.reset'); if(r) r.addEventListener('click',function(){state.drive=null;state.mech=null;render();});
+  }
+  function render(){renderLists();renderOct();renderDetail();}
+  function selectDrive(n){state.mech=null; state.drive=(state.drive===n?null:n); render();}
+  function selectMech(i){state.drive=null; state.mech=(state.mech===i?null:i); render();}
+
+  var TITLES={ru:'Мотивация в приложении для изучения языков — кейс Артемия Аладышева', en:'Motivation design for a language-learning app — a case by Artemy Aladyshev'};
+  function setLang(l){
+    state.lang=l; var h=document.documentElement; h.setAttribute('data-lang',l); h.setAttribute('lang',l);
+    document.title=TITLES[l];
+    Array.prototype.forEach.call(document.querySelectorAll('[data-set-lang]'),function(b){b.setAttribute('aria-pressed', b.dataset.setLang===l?'true':'false');});
+    try{localStorage.setItem('case-lang',l);}catch(e){}
+    render();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-set-lang]'),function(b){b.addEventListener('click',function(){setLang(b.dataset.setLang);});});
+  var initial='ru';
+  try{
+    var q=new URLSearchParams(location.search).get('lang');
+    if(q==='en'||q==='ru') initial=q;
+    else { var s=localStorage.getItem('case-lang'); if(s==='en'||s==='ru') initial=s; }
+  }catch(e){}
+  setLang(initial);
+})();
+</script>
+</body>
+</html>
